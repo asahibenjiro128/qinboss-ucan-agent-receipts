@@ -1,0 +1,62 @@
+[
+  {
+    "receiptVersion": "qinboss-prototype-0.1.0",
+    "delegationId": "0x02d18312cf13e54470460b3a9a8481badd97df20f2d3740dacd7d44262b5e84f",
+    "invocationHash": "0x6915fd3574da80b8007f497bfa9f01d9b662fd480f7cdfddea0d25928f5ab65a",
+    "issuer": "0xf511b0e43f1a0de6eb7e4cdc015010b30d528bfc",
+    "invoker": "0x7e529382832d24f66f416e4c9703fe08061a8fe3",
+    "resource": "filecoin-pay:storage",
+    "action": "spend",
+    "amountMicroUsdfc": "1250000",
+    "remainingLimitMicroUsdfc": "3750000",
+    "timestamp": 1797433877,
+    "status": "accepted",
+    "reason": "OK",
+    "receiptId": "0x8981b88243d0d241527c65c535a14e6b2487f292945ed1333f8649d075725d19"
+  },
+  {
+    "receiptVersion": "qinboss-prototype-0.1.0",
+    "delegationId": "0x02d18312cf13e54470460b3a9a8481badd97df20f2d3740dacd7d44262b5e84f",
+    "invocationHash": "0xf8d65b494d6765ca8996d80b9b769ef7753d7bdb174f5e6c187b543bf36ccaf7",
+    "issuer": "0xf511b0e43f1a0de6eb7e4cdc015010b30d528bfc",
+    "invoker": "0x7e529382832d24f66f416e4c9703fe08061a8fe3",
+    "resource": "filecoin-pay:storage",
+    "action": "spend",
+    "amountMicroUsdfc": "4000000",
+    "remainingLimitMicroUsdfc": "3750000",
+    "timestamp": 1797433877,
+    "status": "rejected",
+    "reason": "OVER_SPEND_LIMIT",
+    "receiptId": "0xa3e3e29245d1fff9488347ff4274563b44131cf3ae18cd19466c03bfcef7cda9"
+  },
+  {
+    "receiptVersion": "qinboss-prototype-0.1.0",
+    "delegationId": "0x02d18312cf13e54470460b3a9a8481badd97df20f2d3740dacd7d44262b5e84f",
+    "invocationHash": "0x6915fd3574da80b8007f497bfa9f01d9b662fd480f7cdfddea0d25928f5ab65a",
+    "issuer": "0xf511b0e43f1a0de6eb7e4cdc015010b30d528bfc",
+    "invoker": "0x7e529382832d24f66f416e4c9703fe08061a8fe3",
+    "resource": "filecoin-pay:storage",
+    "action": "spend",
+    "amountMicroUsdfc": "1250000",
+    "remainingLimitMicroUsdfc": "3750000",
+    "timestamp": 1797433877,
+    "status": "rejected",
+    "reason": "NONCE_REPLAY",
+    "receiptId": "0xc1081eb61b48ee5034402756df9e67b2d6eefd6c3edec2d319e208835c9c0828"
+  },
+  {
+    "receiptVersion": "qinboss-prototype-0.1.0",
+    "delegationId": "0x02d18312cf13e54470460b3a9a8481badd97df20f2d3740dacd7d44262b5e84f",
+    "invocationHash": "0xcf53af307f9998c23d4d1b64b8a19948f7828792a150faa992ffbe4cb6027404",
+    "issuer": "0xf511b0e43f1a0de6eb7e4cdc015010b30d528bfc",
+    "invoker": "0x7e529382832d24f66f416e4c9703fe08061a8fe3",
+    "resource": "filecoin-pay:storage",
+    "action": "spend",
+    "amountMicroUsdfc": "500000",
+    "remainingLimitMicroUsdfc": "3750000",
+    "timestamp": 1797433877,
+    "status": "rejected",
+    "reason": "REVOKED",
+    "receiptId": "0x31d76c55b0c5df342585f230de95a4108c3c3cf87aac824fd150bfb72d44f8b5"
+  }
+]
