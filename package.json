@@ -1,0 +1,16 @@
+{
+  "description": "Operational UCAN delegation enforcement and auditable receipts for AI agents: scoped spend limits, revocation, replay protection, EIP-712 signing. Prototype, test keys only, no real funds.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "qinboss-ucan-agent-receipts",
+  "private": true,
+  "scripts": {
+    "demo": "node demo.js",
+    "test": "node --test test/prototype.test.js",
+    "vectors": "node vectors/generate-vectors.js"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
