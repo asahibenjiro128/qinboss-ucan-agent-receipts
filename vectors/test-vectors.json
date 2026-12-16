@@ -1,0 +1,236 @@
+{
+  "description": "Deterministic UCAN-like delegation test vectors, QinBoss prototype 0.1.0. Test keys are public throwaway values (owner=1, agent=2, attacker=3); never use for real funds.",
+  "domain": {
+    "name": "QinBoss UCAN Prototype",
+    "version": "0.1.0",
+    "chainId": 314159,
+    "verifyingContract": "0x0000000000000000000000000000000000000000"
+  },
+  "types": {
+    "Delegation": [
+      {
+        "name": "issuer",
+        "type": "address"
+      },
+      {
+        "name": "audience",
+        "type": "address"
+      },
+      {
+        "name": "capabilityResource",
+        "type": "string"
+      },
+      {
+        "name": "capabilityAction",
+        "type": "string"
+      },
+      {
+        "name": "spendLimit",
+        "type": "uint256"
+      },
+      {
+        "name": "expiry",
+        "type": "uint256"
+      },
+      {
+        "name": "nonce",
+        "type": "uint256"
+      },
+      {
+        "name": "revocationId",
+        "type": "string"
+      }
+    ],
+    "Invocation": [
+      {
+        "name": "delegationId",
+        "type": "bytes32"
+      },
+      {
+        "name": "invoker",
+        "type": "address"
+      },
+      {
+        "name": "resource",
+        "type": "string"
+      },
+      {
+        "name": "action",
+        "type": "string"
+      },
+      {
+        "name": "amount",
+        "type": "uint256"
+      },
+      {
+        "name": "nonce",
+        "type": "uint256"
+      },
+      {
+        "name": "issuedAt",
+        "type": "uint256"
+      }
+    ]
+  },
+  "now": 1800000000,
+  "owner": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+  "agent": "0x2b5ad5c4795c026514f8317c7a215e218dccd6cf",
+  "delegation": {
+    "issuer": "0x7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+    "audience": "0x2b5ad5c4795c026514f8317c7a215e218dccd6cf",
+    "capabilityResource": "filecoin-pay:storage",
+    "capabilityAction": "spend",
+    "spendLimit": "5000000",
+    "expiry": 1800604800,
+    "nonce": 1,
+    "revocationId": "vector-delegation-1"
+  },
+  "delegationId": "0x9c74804fe98b6b077c7bb6da980241e8f47b443ac56d6a0e67359a35de2e1715",
+  "delegationSignature": "0xe3e99661b47eacbc8804a8dc840430e577dbe6e5270e33648101d4e85c1703b903139d8fdce1ce636195ab4a82cb3348da4b09ac8edfba2737bb3d7e78b3e6a61c",
+  "cases": [
+    {
+      "name": "valid-invocation",
+      "invocation": {
+        "delegationId": "0x9c74804fe98b6b077c7bb6da980241e8f47b443ac56d6a0e67359a35de2e1715",
+        "invoker": "0x2b5ad5c4795c026514f8317c7a215e218dccd6cf",
+        "resource": "filecoin-pay:storage",
+        "action": "spend",
+        "amount": "1250000",
+        "nonce": 1,
+        "issuedAt": 1800000000
+      },
+      "invocationSignature": "0xbfe99f443b6f6bd708e5055f832ae8167c51e9ec95c97d597fa1896f3b5199376eddbb5d1ce1ea63dcd328cc68e858e1f8b0c6ecc0df7ef98dab170ad12fc93e1b",
+      "expectedStatus": "accepted",
+      "expectedReason": "OK",
+      "expectedRemainingLimitMicroUsdfc": "3750000"
+    },
+    {
+      "name": "expired-delegation",
+      "invocation": {
+        "delegationId": "0x9c74804fe98b6b077c7bb6da980241e8f47b443ac56d6a0e67359a35de2e1715",
+        "invoker": "0x2b5ad5c4795c026514f8317c7a215e218dccd6cf",
+        "resource": "filecoin-pay:storage",
+        "action": "spend",
+        "amount": "1250000",
+        "nonce": 1,
+        "issuedAt": 1800000000
+      },
+      "invocationSignature": "0xbfe99f443b6f6bd708e5055f832ae8167c51e9ec95c97d597fa1896f3b5199376eddbb5d1ce1ea63dcd328cc68e858e1f8b0c6ecc0df7ef98dab170ad12fc93e1b",
+      "expectedStatus": "rejected",
+      "expectedReason": "EXPIRED",
+      "expectedRemainingLimitMicroUsdfc": "5000000"
+    },
+    {
+      "name": "revoked-delegation",
+      "invocation": {
+        "delegationId": "0x9c74804fe98b6b077c7bb6da980241e8f47b443ac56d6a0e67359a35de2e1715",
+        "invoker": "0x2b5ad5c4795c026514f8317c7a215e218dccd6cf",
+        "resource": "filecoin-pay:storage",
+        "action": "spend",
+        "amount": "1250000",
+        "nonce": 1,
+        "issuedAt": 1800000000
+      },
+      "invocationSignature": "0xbfe99f443b6f6bd708e5055f832ae8167c51e9ec95c97d597fa1896f3b5199376eddbb5d1ce1ea63dcd328cc68e858e1f8b0c6ecc0df7ef98dab170ad12fc93e1b",
+      "expectedStatus": "rejected",
+      "expectedReason": "REVOKED",
+      "expectedRemainingLimitMicroUsdfc": "5000000"
+    },
+    {
+      "name": "over-spend-limit",
+      "invocation": {
+        "delegationId": "0x9c74804fe98b6b077c7bb6da980241e8f47b443ac56d6a0e67359a35de2e1715",
+        "invoker": "0x2b5ad5c4795c026514f8317c7a215e218dccd6cf",
+        "resource": "filecoin-pay:storage",
+        "action": "spend",
+        "amount": "5010000",
+        "nonce": 1,
+        "issuedAt": 1800000000
+      },
+      "invocationSignature": "0x5a19038bb3d2538e3d69bf04aeeb70001d5c92131230e8d7dfa55479bfa5c0a32827da4e866d5e9b87c63129f834c8fce169a74ef20d25d8f5874fa710fc6c701b",
+      "expectedStatus": "rejected",
+      "expectedReason": "OVER_SPEND_LIMIT",
+      "expectedRemainingLimitMicroUsdfc": "5000000"
+    },
+    {
+      "name": "capability-mismatch",
+      "invocation": {
+        "delegationId": "0x9c74804fe98b6b077c7bb6da980241e8f47b443ac56d6a0e67359a35de2e1715",
+        "invoker": "0x2b5ad5c4795c026514f8317c7a215e218dccd6cf",
+        "resource": "filecoin-pay:compute",
+        "action": "spend",
+        "amount": "1250000",
+        "nonce": 1,
+        "issuedAt": 1800000000
+      },
+      "invocationSignature": "0xa8fc971f8a86f0190396bce664c26d573f7e22a4e5147856477951d4e9e80043653dad07f38f7a5aad00a54c9e83445446f610c606cbe32d9d816e6b586a0bba1c",
+      "expectedStatus": "rejected",
+      "expectedReason": "CAPABILITY_MISMATCH",
+      "expectedRemainingLimitMicroUsdfc": "5000000"
+    },
+    {
+      "name": "audience-mismatch",
+      "invocation": {
+        "delegationId": "0x9c74804fe98b6b077c7bb6da980241e8f47b443ac56d6a0e67359a35de2e1715",
+        "invoker": "0x6813eb9362372eef6200f3b1dbc3f819671cba69",
+        "resource": "filecoin-pay:storage",
+        "action": "spend",
+        "amount": "1250000",
+        "nonce": 1,
+        "issuedAt": 1800000000
+      },
+      "invocationSignature": "0x253f1ef7ba6a1dd3f86bbc607150b0caa57af35583798bb15917511b1a30bfd719ce0100583136cafe4c931a0cc1e2e21ce0807dc781b5bd3ac357674756fd981c",
+      "expectedStatus": "rejected",
+      "expectedReason": "AUDIENCE_MISMATCH",
+      "expectedRemainingLimitMicroUsdfc": "5000000"
+    },
+    {
+      "name": "forged-invocation-signature",
+      "invocation": {
+        "delegationId": "0x9c74804fe98b6b077c7bb6da980241e8f47b443ac56d6a0e67359a35de2e1715",
+        "invoker": "0x2b5ad5c4795c026514f8317c7a215e218dccd6cf",
+        "resource": "filecoin-pay:storage",
+        "action": "spend",
+        "amount": "1250000",
+        "nonce": 1,
+        "issuedAt": 1800000000
+      },
+      "invocationSignature": "0xea33b5ea84ebb3d89df1d692cbcf2e325350eaddd9cb86df5eff11473e0bb62e1c8b8797f8e7315ae980abbcd3f86b3b74bc1617a539d97abc5033f66082f5831b",
+      "expectedStatus": "rejected",
+      "expectedReason": "INVALID_INVOCATION_SIGNATURE",
+      "expectedRemainingLimitMicroUsdfc": "5000000"
+    },
+    {
+      "name": "tampered-delegation",
+      "invocation": {
+        "delegationId": "0x7ce7e2f970217ae39591236c83b9d3ea98d59188f270150222aa0383c385f18d",
+        "invoker": "0x2b5ad5c4795c026514f8317c7a215e218dccd6cf",
+        "resource": "filecoin-pay:storage",
+        "action": "spend",
+        "amount": "1250000",
+        "nonce": 1,
+        "issuedAt": 1800000000
+      },
+      "invocationSignature": "0x0eaf99817904573b07b5f28615bb02ab83855ab7ea7d2a8212236481f47cd92d4032db105b3b0c91843d277fc08ef29703f7677db67743bb6a11373e0c29934c1c",
+      "expectedStatus": "rejected",
+      "expectedReason": "INVALID_DELEGATION_SIGNATURE",
+      "expectedRemainingLimitMicroUsdfc": "500000000"
+    },
+    {
+      "name": "nonce-replay",
+      "invocation": {
+        "delegationId": "0x9c74804fe98b6b077c7bb6da980241e8f47b443ac56d6a0e67359a35de2e1715",
+        "invoker": "0x2b5ad5c4795c026514f8317c7a215e218dccd6cf",
+        "resource": "filecoin-pay:storage",
+        "action": "spend",
+        "amount": "1250000",
+        "nonce": 1,
+        "issuedAt": 1800000000
+      },
+      "invocationSignature": "0xbfe99f443b6f6bd708e5055f832ae8167c51e9ec95c97d597fa1896f3b5199376eddbb5d1ce1ea63dcd328cc68e858e1f8b0c6ecc0df7ef98dab170ad12fc93e1b",
+      "expectedStatus": "rejected",
+      "expectedReason": "NONCE_REPLAY",
+      "expectedRemainingLimitMicroUsdfc": "3750000"
+    }
+  ]
+}
