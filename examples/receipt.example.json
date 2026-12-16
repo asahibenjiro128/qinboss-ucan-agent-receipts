@@ -1,0 +1,15 @@
+{
+  "receiptVersion": "qinboss-prototype-0.1.0",
+  "delegationId": "0x02d18312cf13e54470460b3a9a8481badd97df20f2d3740dacd7d44262b5e84f",
+  "invocationHash": "0x6915fd3574da80b8007f497bfa9f01d9b662fd480f7cdfddea0d25928f5ab65a",
+  "issuer": "0xf511b0e43f1a0de6eb7e4cdc015010b30d528bfc",
+  "invoker": "0x7e529382832d24f66f416e4c9703fe08061a8fe3",
+  "resource": "filecoin-pay:storage",
+  "action": "spend",
+  "amountMicroUsdfc": "1250000",
+  "remainingLimitMicroUsdfc": "3750000",
+  "timestamp": 1797433877,
+  "status": "accepted",
+  "reason": "OK",
+  "receiptId": "0x8981b88243d0d241527c65c535a14e6b2487f292945ed1333f8649d075725d19"
+}
